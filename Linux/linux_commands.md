@@ -1653,3 +1653,143 @@ Create a separate working directory for safely inspecting and extracting unfamil
 **Important**
 
 A separate directory helps organise extracted contents but is not a replacement for a security sandbox.
+
+---
+
+# CMD-088 | ssh
+
+**Purpose**
+
+Establish an encrypted remote connection to another computer using the SSH protocol.
+
+**Syntax**
+```bash
+ssh username@hostname
+ssh -p 2222 username@hostname
+ssh -v username@hostname
+```
+
+**SOC Use**
+
+Securely access remote Linux servers, investigate system activity and perform authorised administrative tasks.
+
+**Important**
+
+SSH normally uses TCP port 22. Verify the server's host-key fingerprint when establishing trust with a new server.
+
+---
+
+# CMD-089 | ssh-keygen
+
+**Purpose**
+
+Generate and manage SSH authentication keys and inspect public-key fingerprints.
+
+**Syntax**
+```bash
+ssh-keygen -t ed25519
+ssh-keygen -lf ~/.ssh/id_ed25519.pub
+```
+
+**SOC Use**
+
+Generate cryptographic key pairs for secure remote authentication and verify SSH key fingerprints.
+
+**Important**
+
+Keep private keys secret and protect them with a strong passphrase. Share only the public key.
+
+---
+
+# CMD-090 | ssh-copy-id
+
+**Purpose**
+
+Install a client's public SSH key into a remote user's authorized_keys file.
+
+**Syntax**
+```bash
+ssh-copy-id username@hostname
+```
+
+**SOC Use**
+
+Configure public-key authentication for secure remote administration.
+
+**Important**
+
+This utility is generally used from Linux or Unix-like SSH clients. Windows OpenSSH does not normally include it by default.
+
+---
+
+# CMD-091 | scp
+
+**Purpose**
+
+Securely copy files between local and remote computers over SSH.
+
+**Syntax**
+```bash
+scp report.txt username@hostname:/home/username/
+scp username@hostname:/home/username/report.txt .
+```
+
+**SOC Use**
+
+Transfer investigation reports, logs and other authorised files between systems.
+
+**Important**
+
+Verify the destination and permissions before transferring sensitive evidence.
+
+---
+
+# CMD-092 | sftp
+
+**Purpose**
+
+Establish an interactive file-transfer session using the SSH File Transfer Protocol.
+
+**Syntax**
+```bash
+sftp username@hostname
+```
+
+**Common SFTP Operations**
+```text
+ls
+pwd
+cd
+get report.txt
+put notes.txt
+exit
+```
+
+**SOC Use**
+
+Securely upload, download and manage investigation files on remote systems.
+
+**Important**
+
+SFTP transfers files over SSH and is different from traditional FTP.
+
+---
+
+# CMD-093 | sshd -t
+
+**Purpose**
+
+Test the SSH server configuration for syntax errors.
+
+**Syntax**
+```bash
+sudo sshd -t
+```
+
+**SOC Use**
+
+Validate SSH server configuration before applying changes.
+
+**Important**
+
+A successful check normally produces no output. Validate the configuration before restarting or reloading SSH to reduce the risk of losing remote access.
