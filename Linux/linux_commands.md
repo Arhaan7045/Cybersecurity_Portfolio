@@ -1793,3 +1793,119 @@ Validate SSH server configuration before applying changes.
 **Important**
 
 A successful check normally produces no output. Validate the configuration before restarting or reloading SSH to reduce the risk of losing remote access.
+
+---
+
+# CMD-094 | printf
+
+**Purpose**
+
+Display formatted text, variable values, counters and investigation results in the terminal.
+
+**Syntax**
+```bash
+printf 'Case ID: %s\n' "$CASE_ID"
+printf 'Server: %s\n' "$SERVER"
+printf 'Failed attempts: %s\n' "$FAILED_COUNT"
+```
+
+**SOC Use**
+
+Display readable incident summaries, investigation results, log counts and status messages in Linux administration and security workflows.
+
+**Important**
+
+`%s` represents a string, `%d` represents an integer and `\n` creates a new line. `printf` is a Bash built-in in Bash environments.
+
+---
+
+# CMD-095 | export
+
+**Purpose**
+
+Make a shell variable available to child processes started by the current shell.
+
+**Syntax**
+```bash
+CASE_ID="FT-2026-016"
+export CASE_ID
+
+bash -c 'printf "Case ID: %s\n" "$CASE_ID"'
+```
+
+**SOC Use**
+
+Pass configuration values, case identifiers and other non-secret environment settings to child processes and supporting tools.
+
+**Important**
+
+Exported variables are inherited by child processes. Do not casually expose passwords, API keys or tokens through environment variables.
+
+---
+
+# CMD-096 | grep -q
+
+**Purpose**
+
+Search for a matching pattern without printing matching lines. The command's exit status indicates whether a match was found.
+
+**Syntax**
+```bash
+grep -q "Failed password" "$LOG_FILE"
+
+if grep -q "Accepted publickey" "$LOG_FILE"; then
+    printf 'Successful public-key login record found.\n'
+fi
+```
+
+**SOC Use**
+
+Check whether authentication events, indicators or other known patterns exist in log files before triggering the next investigation step.
+
+**Important**
+
+Exit status `0` means a match was found, `1` means no match was found, and `2` normally indicates a grep error. Capture `$?` immediately when checking the status directly.
+
+---
+
+# CMD-097 | exit
+
+**Purpose**
+
+Terminate the current shell or script and return an exit status to the parent process.
+
+**Syntax**
+```bash
+exit 0
+exit 1
+```
+
+**SOC Use**
+
+Allow scripts and automated workflows to communicate whether an operation completed successfully or returned an unsuccessful status.
+
+**Important**
+
+`exit 0` conventionally indicates success. A non-zero value indicates an unsuccessful result or error. Do not execute `exit` directly in your interactive terminal unless you intend to close that shell session.
+
+---
+
+# CMD-098 | bash -c
+
+**Purpose**
+
+Start a Bash process and execute commands supplied as a string.
+
+**Syntax**
+```bash
+bash -c 'printf "Hello from child Bash\n"'
+bash -c 'exit 7'
+```
+
+**SOC Use**
+
+Run a controlled command in a child Bash process, test process behaviour and examine how exit statuses are returned to the calling shell.
+
+**Important**
+
+The exit status of the child Bash process becomes the status returned to the parent shell. Use this carefully when commands are constructed from external input.
