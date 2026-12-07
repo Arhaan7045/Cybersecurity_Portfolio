@@ -1909,3 +1909,69 @@ Run a controlled command in a child Bash process, test process behaviour and exa
 **Important**
 
 The exit status of the child Bash process becomes the status returned to the parent shell. Use this carefully when commands are constructed from external input.
+
+---
+
+# CMD-099 | bash -n
+
+**Purpose**
+
+Check a Bash script for syntax errors without executing its commands.
+
+**Syntax**
+```bash
+bash -n script.sh
+bash -n ssh_failed_login_analyzer.sh
+```
+
+**SOC Use**
+
+Validate the syntax of security scripts before executing them during investigations or routine administrative tasks.
+
+**Important**
+
+No output normally indicates that no syntax error was detected. This check does not prove that the script's logic or results are correct.
+
+---
+
+# CMD-100 | bash script.sh
+
+**Purpose**
+
+Execute a Bash script by passing its filename and arguments to the Bash interpreter.
+
+**Syntax**
+```bash
+bash script.sh
+bash ssh_failed_login_analyzer.sh auth.log 3
+```
+
+**SOC Use**
+
+Run reusable security tools that process log files, validate inputs, inspect evidence or automate repeatable investigation tasks.
+
+**Important**
+
+Arguments supplied after the script filename are accessible through positional parameters such as `$1` and `$2`. Running a script through `bash` does not require the file to have its executable permission bit set.
+
+---
+
+# CMD-101 | bash -x
+
+**Purpose**
+
+Execute a Bash script with tracing enabled so that commands are displayed as Bash processes them.
+
+**Syntax**
+```bash
+bash -x script.sh
+bash -x ssh_failed_login_analyzer.sh auth.log 3
+```
+
+**SOC Use**
+
+Debug security scripts, trace execution flow and identify where a script's behaviour differs from expectations.
+
+**Important**
+
+Trace output can expose file paths, variable values and other sensitive information. Review it before sharing or publishing debugging evidence.
