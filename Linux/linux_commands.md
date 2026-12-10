@@ -1975,3 +1975,68 @@ Debug security scripts, trace execution flow and identify where a script's behav
 **Important**
 
 Trace output can expose file paths, variable values and other sensitive information. Review it before sharing or publishing debugging evidence.
+
+---
+
+# CMD-102 | python3 -m http.server
+
+**Purpose**
+
+Start a basic HTTP server using Python's built-in http.server module to serve files from the current directory.
+
+**Syntax**
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1
+python3 -m http.server 8000 --bind 192.168.56.101
+```
+
+**SOC Use**
+
+Create a temporary web service in a controlled lab to understand client-server communication, test connectivity and observe incoming HTTP requests.
+
+**Important**
+
+The server provides basic file serving and is not intended for production use. It serves files from the current working directory. Use a dedicated folder containing non-sensitive files and bind only to the required trusted lab interface. Do not expose it to untrusted networks.
+
+---
+
+# CMD-103 | curl -v
+
+**Purpose**
+
+Make a request to a server while displaying verbose connection information, request details and response information.
+
+**Syntax**
+```bash
+curl -v http://127.0.0.1:8000/
+curl -v http://192.168.56.101:8000/
+```
+
+**SOC Use**
+
+Troubleshoot client-server connectivity and inspect how a client communicates with a web service, including visible request and response information.
+
+**Important**
+
+Verbose output may reveal headers, cookies, credentials or other sensitive information. Review output before sharing it. Use only appropriate test data when inspecting unencrypted HTTP traffic.
+
+---
+
+# CMD-104 | ip -br addr
+
+**Purpose**
+
+Display network interfaces and their assigned addresses in a compact, brief format.
+
+**Syntax**
+```bash
+ip -br addr
+```
+
+**SOC Use**
+
+Quickly identify active network interfaces and their IP addresses during connectivity troubleshooting and network investigations.
+
+**Important**
+
+The brief format makes the output easier to read but does not replace detailed interface inspection when troubleshooting complex network configuration.
